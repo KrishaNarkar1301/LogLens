@@ -1,16 +1,26 @@
-# React + Vite
+# LogLens frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React/Vite frontend defaults to the **local demo provider**. Start it from
+the repository root with:
 
-Currently, two official plugins are available:
+```powershell
+npm --prefix frontend run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+No backend or MongoDB is needed in demo mode. Use either sample account:
 
-## React Compiler
+| Role | Email | Password |
+| --- | --- | --- |
+| Tester | `tester@loglens.demo` | `Tester123!` |
+| Developer | `developer@loglens.demo` | `Developer123!` |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Demo-only warning:** accounts, sessions, report data, and role selection are
+stored in browser `localStorage` and can be inspected or changed by the user.
+The SHA-256 password digest is not secure password storage. Frontend role
+checks do not provide authorization. Do not use real credentials or sensitive
+data; the sample credentials are public.
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+To select the existing Express API provider, set `VITE_DATA_PROVIDER=backend`
+in `frontend/.env.local` and restart Vite. Backend mode requires the setup in
+the repository-root [README](../README.md). Only `demo` and `backend` are
+supported provider values; other non-empty values fail at startup.
